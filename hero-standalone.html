@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Portfolio de Sacha — Découvrir qui je suis.</title>
+<style>
+@font-face{font-family:'Antonio';font-style:normal;font-weight:400;font-display:block;src:local('Antonio Regular'),local('Antonio')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 500;font-display:block;src:local('Manrope'),local('Manrope Medium')}:root{--cream:#f5efe2;--u:min(calc(100vw/1600),calc(100vh/900))}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;width:100%;overflow:hidden;background:#000;color:var(--cream);font-family:'Manrope',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;user-select:none;-webkit-user-select:none;touch-action:none}#valley{position:fixed;inset:0;z-index:0;background:#0e0e0e;overflow:hidden}.js-canvas-container{position:absolute;inset:0;width:100%;height:100%}.js-canvas-container canvas{display:block;width:100%;height:100%;transform:scaleY(-1);transform-origin:center center}#petals{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}.ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.6s ease}.ui.on{opacity:1}.ui a,.ui button{pointer-events:auto;color:inherit;text-decoration:none;font:inherit}header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(24 * var(--u)) calc(44 * var(--u)) 0}.logo{font-weight:500;font-size:calc(26 * var(--u));letter-spacing:-0.02em;line-height:1;color:var(--cream);cursor:pointer;transition:opacity .25s ease}.logo:hover{opacity:.75}.slide-indicator{display:none;align-items:center;gap:calc(12 * var(--u));font-weight:500;font-size:calc(12.5 * var(--u));letter-spacing:.16em;text-transform:uppercase;color:rgba(245,239,226,.78)}.ui.in-slides .slide-indicator{display:flex}.slides-viewport{position:absolute;inset:0;width:100%;height:100%}.slide{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(24 * var(--u))) scale(.985);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),visibility 0s linear .85s}.slide.active{opacity:1;visibility:visible;transform:translateY(0) scale(1);transition:opacity .8s cubic-bezier(.22,1,.36,1) .08s,transform .9s cubic-bezier(.22,1,.36,1) .08s,visibility 0s linear 0s}.slide.active a,.slide.active button,.slide.active .slide-card,.slide.active .skills-grid,.slide.active .contact-grid{pointer-events:auto}.hero{position:absolute;top:50%;left:50%;transform:translate(-50%,-46%);display:flex;flex-direction:column;align-items:center;text-align:center}h1{font-family:'Antonio','Arial Narrow','Impact',sans-serif;font-weight:400;font-size:calc(146 * var(--u));line-height:.92;letter-spacing:-0.012em;white-space:nowrap;color:var(--cream);text-shadow:0 12px 48px rgba(0,0,0,.6)}.cap{margin-top:calc(44 * var(--u));font-weight:400;font-size:calc(20 * var(--u));line-height:1.35;color:var(--cream);opacity:.94}.go{margin-top:calc(34 * var(--u));width:calc(58 * var(--u));height:calc(58 * var(--u));border-radius:50%;border:1.5px solid var(--cream);display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--cream);transition:background-color .3s ease,color .3s ease,transform .3s ease;cursor:pointer}.go svg{width:calc(22 * var(--u));height:calc(22 * var(--u));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.go:hover{background:var(--cream);color:#151510}.slide-stage{position:absolute;top:50%;left:50%;transform:translate(-50%,-48%);width:min(calc(960 * var(--u)),calc(100vw - 64px));display:flex;flex-direction:column;align-items:center;text-align:center}.slide-stage.wide{width:min(calc(1120 * var(--u)),calc(100vw - 64px))}.slide-kicker{font-weight:500;font-size:calc(13 * var(--u));letter-spacing:.22em;text-transform:uppercase;color:#dcc8ff;margin-bottom:calc(14 * var(--u))}.slide-title{font-family:'Antonio','Arial Narrow','Impact',sans-serif;font-weight:400;font-size:calc(88 * var(--u));line-height:.95;letter-spacing:-0.01em;color:var(--cream);text-shadow:0 12px 48px rgba(0,0,0,.65);margin-bottom:calc(28 * var(--u))}.slide-card{width:100%;padding:calc(38 * var(--u)) calc(46 * var(--u));border-radius:calc(24 * var(--u));background:rgba(14,14,14,.58);border:1px solid rgba(245,239,226,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 70px rgba(0,0,0,.55);user-select:text;-webkit-user-select:text}.bio-text{font-weight:400;font-size:calc(20.5 * var(--u));line-height:1.68;color:rgba(245,239,226,.95);text-align:left}.bio-text strong{font-weight:500;color:#ffc2de}.skills-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(18 * var(--u));text-align:left;user-select:text;-webkit-user-select:text}.skill-box{padding:calc(24 * var(--u)) calc(28 * var(--u));border-radius:calc(20 * var(--u));background:rgba(14,14,14,.58);border:1px solid rgba(245,239,226,.15);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.48);transition:border-color .3s ease,transform .3s ease,background-color .3s ease}.skill-box:hover{border-color:rgba(220,200,255,.46);background:rgba(24,18,32,.66);transform:translateY(calc(-2 * var(--u)))}.skill-head{display:flex;align-items:center;justify-content:space-between;gap:calc(12 * var(--u));margin-bottom:calc(10 * var(--u))}.skill-num{font-weight:500;font-size:calc(11.5 * var(--u));letter-spacing:.2em;text-transform:uppercase;color:#ffc2de}.skill-name{font-family:'Antonio','Arial Narrow','Impact',sans-serif;font-weight:400;font-size:calc(30 * var(--u));line-height:1.05;letter-spacing:-0.01em;color:var(--cream);margin-bottom:calc(10 * var(--u))}.skill-desc{font-weight:400;font-size:calc(15.5 * var(--u));line-height:1.55;color:rgba(245,239,226,.88)}.skill-tags{margin-top:calc(14 * var(--u));display:flex;flex-wrap:wrap;gap:calc(7 * var(--u))}.skill-tag{padding:calc(4 * var(--u)) calc(11 * var(--u));border-radius:99px;font-size:calc(11.5 * var(--u));font-weight:500;letter-spacing:.06em;background:rgba(245,239,226,.08);border:1px solid rgba(245,239,226,.14);color:#e6d8ff}.contact-intro{font-weight:400;font-size:calc(19 * var(--u));line-height:1.55;color:rgba(245,239,226,.9);max-width:calc(680 * var(--u));margin-bottom:calc(28 * var(--u))}.contact-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(20 * var(--u));text-align:left;user-select:text;-webkit-user-select:text}.contact-box{padding:calc(28 * var(--u)) calc(32 * var(--u));border-radius:calc(22 * var(--u));background:rgba(14,14,14,.58);border:1px solid rgba(245,239,226,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:space-between;gap:calc(18 * var(--u));transition:border-color .3s ease,transform .3s ease,background-color .3s ease}.contact-box:hover{border-color:rgba(255,194,222,.5);background:rgba(24,18,32,.66);transform:translateY(calc(-2 * var(--u)))}.contact-label{font-weight:500;font-size:calc(12 * var(--u));letter-spacing:.2em;text-transform:uppercase;color:#ffc2de;margin-bottom:calc(8 * var(--u))}.contact-value{font-family:'Antonio','Arial Narrow','Impact',sans-serif;font-weight:400;font-size:calc(32 * var(--u));line-height:1.1;letter-spacing:-0.01em;color:var(--cream);word-break:break-word;transition:opacity .2s ease}.contact-value:hover{opacity:.8}.contact-actions{display:flex;align-items:center;gap:calc(10 * var(--u));flex-wrap:wrap}.chip-btn{height:calc(36 * var(--u));padding:0 calc(16 * var(--u));border-radius:99px;border:1px solid rgba(245,239,226,.3);background:rgba(245,239,226,.07);color:var(--cream);font-weight:500;font-size:calc(11.5 * var(--u));letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:calc(7 * var(--u));cursor:pointer;transition:background-color .22s ease,border-color .22s ease,color .22s ease}.chip-btn:hover{background:var(--cream);border-color:var(--cream);color:#151510!important}.chip-btn.copied{background:#dcc8ff;border-color:#dcc8ff;color:#151510!important}.chip-btn svg{width:calc(14 * var(--u));height:calc(14 * var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.slide-nav{margin-top:calc(28 * var(--u));display:flex;align-items:center;gap:calc(16 * var(--u))}.btn-ghost{height:calc(46 * var(--u));padding:0 calc(24 * var(--u));border-radius:99px;border:1.5px solid rgba(245,239,226,.45);background:rgba(14,14,14,.35);color:var(--cream);font-weight:500;font-size:calc(13 * var(--u));letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:calc(10 * var(--u));cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}.btn-ghost:hover{background:rgba(245,239,226,.14);border-color:var(--cream)}.btn-pill{height:calc(46 * var(--u));padding:0 calc(26 * var(--u));border-radius:99px;background:var(--cream);border:1.5px solid var(--cream);color:#151510!important;font-weight:500;font-size:calc(13 * var(--u));letter-spacing:.16em;text-transform:uppercase;display:inline-flex;align-items:center;gap:calc(10 * var(--u));cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}.btn-pill:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(245,239,226,.18)}.btn-ghost svg,.btn-pill svg{width:calc(16 * var(--u));height:calc(16 * var(--u));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.corner{position:absolute;right:calc(44 * var(--u));bottom:calc(44 * var(--u));z-index:5;display:flex;align-items:center;gap:calc(18 * var(--u));font-weight:500;font-size:calc(12.5 * var(--u));letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}.corner i{display:block;width:1px;height:calc(26 * var(--u));background:rgba(245,239,226,.45)}.sound{background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:calc(28 * var(--u));height:calc(28 * var(--u));color:var(--cream);transition:opacity .2s ease}.sound:hover{opacity:.7}.sound svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.sound[aria-pressed="false"] .w{display:none}.sound[aria-pressed="true"] .x{display:none}.loader{position:fixed;inset:0;z-index:3;background:#000;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity 1s ease;pointer-events:auto}.loader.gone{opacity:0;pointer-events:none}.loader span{display:block;width:max(6px,calc(9 * var(--u)));height:max(6px,calc(9 * var(--u)));border-radius:50%;background:var(--cream);animation:pulseDot 1.2s ease-in-out infinite}@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.4);opacity:.4}}@media (prefers-reduced-motion:reduce){.loader span{animation:none}.slide{transition:none}}@media (max-width:820px){:root{--u:1px}header{padding:18px 18px 0}.logo{font-size:21px}.slide-indicator{font-size:11px}.hero{left:20px;right:20px;transform:translateY(-46%);width:auto}h1{font-size:clamp(54px,16vw,88px);white-space:normal}.cap{margin-top:26px;font-size:17px}.go{margin-top:26px;width:54px;height:54px}.go svg{width:20px;height:20px}.slide-stage,.slide-stage.wide{width:calc(100vw - 36px);transform:translate(-50%,-49%)}.slide-kicker{font-size:11px;margin-bottom:8px}.slide-title{font-size:clamp(38px,11vw,58px);margin-bottom:16px}.slide-card{padding:22px 20px;border-radius:18px;max-height:54vh;overflow-y:auto}.bio-text{font-size:15.5px;line-height:1.6}.skills-grid{grid-template-columns:1fr;gap:12px;max-height:55vh;overflow-y:auto;padding-right:4px}.skill-box{padding:16px 18px;border-radius:16px}.skill-name{font-size:24px;margin-bottom:6px}.skill-desc{font-size:14px;line-height:1.45}.skill-tags{margin-top:10px;gap:6px}.skill-tag{font-size:11px;padding:3px 9px}.contact-intro{font-size:15.5px;margin-bottom:18px}.contact-grid{grid-template-columns:1fr;gap:14px}.contact-box{padding:20px;border-radius:18px;gap:14px}.contact-value{font-size:25px}.chip-btn{height:34px;padding:0 14px;font-size:11px}.slide-nav{margin-top:18px;gap:12px;flex-wrap:wrap;justify-content:center}.btn-ghost,.btn-pill{height:40px;padding:0 18px;font-size:11.5px}.corner{left:20px;right:20px;bottom:22px;justify-content:center;font-size:11px;gap:14px}.corner i{height:22px}.sound{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<div id="valley" aria-hidden="true"><div class="js-canvas-container"></div></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="ui" id="ui">
+  <header>
+    <a class="logo" href="#" id="logo-home" aria-label="Portfolio de Sacha — Accueil">Portfolio de Sacha</a>
+    <div class="slide-indicator" id="slide-indicator" aria-live="polite">01 / 03 — Qui je suis</div>
+  </header>
+
+  <main class="slides-viewport" id="slides-viewport">
+    <!-- SLIDE 0 : HERO -->
+    <section class="slide active" data-slide="0" data-label="Accueil" aria-label="Accueil">
+      <div class="hero">
+        <h1>Découvrir qui je suis.</h1>
+        <p class="cap">Explorer mon univers, mon parcours<br>et découvrir mes créations.</p>
+        <button class="go" type="button" id="go" aria-label="Commencer la présentation">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SLIDE 1 : QUI JE SUIS -->
+    <section class="slide" data-slide="1" data-label="Qui je suis" aria-label="Qui je suis">
+      <div class="slide-stage">
+        <span class="slide-kicker">01 — Présentation</span>
+        <h2 class="slide-title">Qui je suis.</h2>
+        <div class="slide-card">
+          <p class="bio-text">J'ai <strong>21 ans</strong> et une passion dévorante pour les nouvelles technologies. Mon moteur ? <strong>La soif d'apprendre.</strong> Plongé très tôt dans l'univers du numérique, j'ai choisi la voie de l'<strong>apprentissage autodidacte</strong> : chaque compétence que je maîtrise aujourd'hui est le fruit de ma curiosité, de mes expérimentations et de ma persévérance. Touche-à-tout par nature, je ne crains pas de sortir de ma zone de confort et j'aborde chaque nouveau défi comme une opportunité d'enrichir mon savoir-faire.</p>
+        </div>
+        <div class="slide-nav">
+          <button class="btn-ghost" type="button" data-goto="0">
+            <svg viewBox="0 0 24 24"><path d="M20 12H4M10 18l-6-6 6-6"/></svg>
+            <span>Accueil</span>
+          </button>
+          <button class="btn-pill" type="button" data-goto="2">
+            <span>Mon univers</span>
+            <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 : MON UNIVERS & MES COMPÉTENCES -->
+    <section class="slide" data-slide="2" data-label="Mon univers" aria-label="Mon univers et mes compétences">
+      <div class="slide-stage wide">
+        <span class="slide-kicker">02 — Savoir-faire</span>
+        <h2 class="slide-title">Mon univers &amp; mes compétences.</h2>
+        <div class="skills-grid">
+          <article class="skill-box">
+            <div class="skill-head"><span class="skill-num">01 — Web &amp; Apps</span></div>
+            <h3 class="skill-name">Développement Web &amp; Applications</h3>
+            <p class="skill-desc">Conception de sites web interactifs, d'interfaces soignées et d'applications complètes, de l'idée initiale jusqu'au déploiement.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Sites interactifs</span>
+              <span class="skill-tag">Applications</span>
+              <span class="skill-tag">UI / UX</span>
+            </div>
+          </article>
+
+          <article class="skill-box">
+            <div class="skill-head"><span class="skill-num">02 — 3D &amp; Temps réel</span></div>
+            <h3 class="skill-name">Modélisation 3D &amp; Jeux Vidéo</h3>
+            <p class="skill-desc">Création d'objets et d'environnements en 3D, conception de mécaniques de gameplay et développement d'expériences ludiques immersives.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Modélisation 3D</span>
+              <span class="skill-tag">Game Dev</span>
+              <span class="skill-tag">Rendu visuel</span>
+            </div>
+          </article>
+
+          <article class="skill-box">
+            <div class="skill-head"><span class="skill-num">03 — Systèmes</span></div>
+            <h3 class="skill-name">Automatisation &amp; Bots Autonomes</h3>
+            <p class="skill-desc">Développement de bots autonomes, de scripts intelligents et d'outils capables d'exécuter, surveiller et automatiser des tâches complexes.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Bots autonomes</span>
+              <span class="skill-tag">Automatisation</span>
+              <span class="skill-tag">Scripts</span>
+            </div>
+          </article>
+
+          <article class="skill-box">
+            <div class="skill-head"><span class="skill-num">04 — Exploration</span></div>
+            <h3 class="skill-name">Expérimentation &amp; Veille Tech</h3>
+            <p class="skill-desc">Prototypage rapide, intégration de nouvelles technologies et apprentissage continu pour relier le code, la 3D et l'automatisation.</p>
+            <div class="skill-tags">
+              <span class="skill-tag">Autodidacte</span>
+              <span class="skill-tag">Prototypage</span>
+              <span class="skill-tag">IA &amp; Outils</span>
+            </div>
+          </article>
+        </div>
+        <div class="slide-nav">
+          <button class="btn-ghost" type="button" data-goto="1">
+            <svg viewBox="0 0 24 24"><path d="M20 12H4M10 18l-6-6 6-6"/></svg>
+            <span>Qui je suis</span>
+          </button>
+          <button class="btn-pill" type="button" data-goto="3">
+            <span>Me contacter</span>
+            <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 : CONTACT -->
+    <section class="slide" data-slide="3" data-label="Contact" aria-label="Contact">
+      <div class="slide-stage">
+        <span class="slide-kicker">03 — Échanger</span>
+        <h2 class="slide-title">Me contacter.</h2>
+        <p class="contact-intro">Un projet, une idée de collaboration ou simplement envie d'échanger autour de la tech et de la création ? Contacte-moi directement.</p>
+        <div class="contact-grid">
+          <article class="contact-box">
+            <div>
+              <div class="contact-label">Adresse e-mail</div>
+              <a class="contact-value" href="mailto:sacha.sidali.pro@gmail.com">sacha.sidali.pro@gmail.com</a>
+            </div>
+            <div class="contact-actions">
+              <a class="chip-btn" href="mailto:sacha.sidali.pro@gmail.com">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+                <span>Envoyer un mail</span>
+              </a>
+              <button class="chip-btn" type="button" data-copy="sacha.sidali.pro@gmail.com">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copier</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="contact-box">
+            <div>
+              <div class="contact-label">Téléphone</div>
+              <a class="contact-value" href="tel:+33638106358">06 38 10 63 58</a>
+            </div>
+            <div class="contact-actions">
+              <a class="chip-btn" href="tel:+33638106358">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Appeler</span>
+              </a>
+              <button class="chip-btn" type="button" data-copy="06 38 10 63 58">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copier</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <div class="slide-nav">
+          <button class="btn-ghost" type="button" data-goto="2">
+            <svg viewBox="0 0 24 24"><path d="M20 12H4M10 18l-6-6 6-6"/></svg>
+            <span>Mon univers</span>
+          </button>
+          <button class="btn-pill" type="button" data-goto="0">
+            <span>Retour à l'accueil</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="corner"><span id="corner-hint">Défiler pour explorer</span><i></i>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Son ambiant">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="m16 10 4 4m0-4-4 4"/></svg>
+    </button>
+  </div>
+</div>
+<div class="loader" id="loader"><span></span></div>
+
+<script>
+(()=>{
+'use strict';
+
+/* ==========================================================================
+   1. DETERMINISTIC PRNG & NOISE HELPERS
+   ========================================================================== */
+function mulberry32(seed){
+  let a = seed >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hash2(x, y){
+  let n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+function vnoise(x, y){
+  const ix = Math.floor(x), iy = Math.floor(y);
+  const fx = x - ix, fy = y - iy;
+  const ux = fx * fx * (3 - 2 * fx);
+  const uy = fy * fy * (3 - 2 * fy);
+  const a = hash2(ix, iy), b = hash2(ix + 1, iy);
+  const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+function fbm(x, y){
+  return 0.55 * vnoise(x, y) + 0.3 * vnoise(x * 2.03 + 11.3, y * 2.01 + 5.7) + 0.15 * vnoise(x * 4.1 + 3.1, y * 4.07 + 9.2);
+}
+
+/* ==========================================================================
+   2. INLINE PROCEDURAL ASSETS
+   ========================================================================== */
+function buildTerrainMap(){
+  const W = 100, H = 129;
+  const data = new Uint8Array(W * H * 3);
+  for(let y = 0; y < H; y++){
+    for(let x = 0; x < W; x++){
+      const nx = (x / (W - 1)) * 2 - 1;
+      const absX = Math.abs(nx);
+      const n1 = fbm(x * 0.13, y * 0.11);
+      const n2 = fbm(x * 0.24 + 17.0, y * 0.19 + 8.0);
+      const archMask = Math.min(1, Math.max(0, (absX - 0.14) / 0.62));
+      const idx = (y * W + x) * 3;
+      let r = 42, g = 24, b = 38;
+
+      if(absX < 0.16 && n1 < 0.62){
+        r = 30; g = 20; b = 32;
+      } else {
+        const selector = n1 * 0.68 + archMask * 0.32;
+        if(selector > 0.68 && n2 > 0.56){
+          r = 216; g = 176; b = 88;
+        } else if(selector > 0.44){
+          r = 210; g = 190; b = 201;
+        } else if(selector > 0.31 && n2 > 0.42){
+          r = 152; g = 190; b = 190;
+        }
+      }
+      data[idx] = r; data[idx + 1] = g; data[idx + 2] = b;
+    }
+  }
+  return { width: W, height: H, data };
+}
+
+function buildSpriteAtlases(){
+  const W = 1500, H = 1312;
+  const cols = 8, rows = 7;
+  const cw = W / cols, ch = H / rows;
+
+  const cA = document.createElement('canvas');
+  cA.width = W; cA.height = H;
+  const ctx = cA.getContext('2d');
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, W, H);
+
+  function drawBlossom(g, x, y, rad, cCore, cMid, cTip, rand){
+    const petals = 5;
+    const rot0 = rand() * Math.PI * 2;
+    for(let p = 0; p < petals; p++){
+      const ang = rot0 + (p / petals) * Math.PI * 2 + (rand() - 0.5) * 0.25;
+      const px = x + Math.cos(ang) * rad * 0.48;
+      const py = y + Math.sin(ang) * rad * 0.48;
+      const grad = g.createRadialGradient(x, y, rad * 0.05, px, py, rad * 0.85);
+      grad.addColorStop(0, cCore);
+      grad.addColorStop(0.55, cMid);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grad;
+      g.beginPath();
+      g.ellipse(px, py, rad * 0.52, rad * 0.36, ang, 0, Math.PI * 2);
+      g.fill();
+    }
+    const cGrad = g.createRadialGradient(x, y, 0, x, y, rad * 0.35);
+    cGrad.addColorStop(0, cTip);
+    cGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = cGrad;
+    g.beginPath();
+    g.arc(x, y, rad * 0.35, 0, Math.PI * 2);
+    g.fill();
+  }
+
+  function drawWisteriaRaceme(g, cx, cy, w, h, pal, rand){
+    const stemGrad = g.createLinearGradient(cx, cy + h * 0.46, cx, cy - h * 0.46);
+    stemGrad.addColorStop(0, pal.stem);
+    stemGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.strokeStyle = stemGrad;
+    g.lineWidth = 2.6;
+    g.beginPath();
+    g.moveTo(cx, cy + h * 0.46);
+    g.quadraticCurveTo(cx + (rand() - 0.5) * 14, cy, cx + (rand() - 0.5) * 8, cy - h * 0.44);
+    g.stroke();
+
+    const count = 42;
+    for(let i = 0; i < count; i++){
+      const t = i / (count - 1);
+      const y = cy + h * (0.43 - t * 0.86);
+      const spread = (1 - Math.pow(t, 0.82)) * w * 0.44 + 4;
+      const x = cx + (rand() - 0.5) * 2 * spread;
+      const rad = (1 - t * 0.58) * (11 + rand() * 6);
+      drawBlossom(g, x, y, rad, pal.deep, pal.mid, pal.light, rand);
+    }
+  }
+
+  function drawGrapeBunch(g, cx, cy, w, h, rand){
+    g.strokeStyle = '#703E28';
+    g.lineWidth = 3.2;
+    g.beginPath();
+    g.moveTo(cx, cy + h * 0.47);
+    g.lineTo(cx + (rand() - 0.5) * 8, cy + h * 0.28);
+    g.stroke();
+
+    const berries = 28;
+    for(let i = 0; i < berries; i++){
+      const t = i / (berries - 1);
+      const y = cy + h * (0.34 - t * 0.72);
+      const spread = (1 - Math.pow(t, 0.78)) * w * 0.36 + 5;
+      const x = cx + (rand() - 0.5) * 2 * spread;
+      const r = (1 - t * 0.35) * (10 + rand() * 4.5);
+      const grad = g.createRadialGradient(x - r * 0.28, y + r * 0.28, r * 0.1, x, y, r);
+      grad.addColorStop(0, '#FFD8A8');
+      grad.addColorStop(0.55, '#F0A060');
+      grad.addColorStop(0.92, '#B65B34');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(x, y, r, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+
+  function drawPinkSpray(g, cx, cy, w, h, rand){
+    const count = 26;
+    for(let i = 0; i < count; i++){
+      const t = i / (count - 1);
+      const y = cy + h * (0.40 - t * 0.80);
+      const spread = (1 - t * 0.45) * w * 0.42;
+      const x = cx + (rand() - 0.5) * 2 * spread;
+      const rad = 11 + rand() * 8;
+      const isRose = rand() > 0.45;
+      drawBlossom(
+        g, x, y, rad,
+        isRose ? '#D8466E' : '#FF7FB0',
+        isRose ? '#FF7FB0' : '#FFC2DE',
+        '#FFE3F0',
+        rand
+      );
+    }
+  }
+
+  function drawVineLeaves(g, cx, cy, w, h, tint, rand){
+    const leaves = 14;
+    for(let i = 0; i < leaves; i++){
+      const ang = (i / leaves) * Math.PI * 2 + rand() * 0.5;
+      const dist = (0.12 + rand() * 0.32) * w;
+      const lx = cx + Math.cos(ang) * dist;
+      const ly = cy + Math.sin(ang) * dist * (h / w);
+      const lr = 16 + rand() * 14;
+      const lum = 0.45 + rand() * 0.55;
+      const r = Math.min(255, Math.round(tint[0] * (0.35 + 1.1 * lum)));
+      const gr = Math.min(255, Math.round(tint[1] * (0.35 + 1.1 * lum)));
+      const b = Math.min(255, Math.round(tint[2] * (0.35 + 1.1 * lum)));
+      const grad = g.createRadialGradient(lx, ly, 1, lx, ly, lr);
+      grad.addColorStop(0, `rgba(${r},${gr},${b},1)`);
+      grad.addColorStop(0.72, `rgba(${Math.round(r*0.7)},${Math.round(gr*0.7)},${Math.round(b*0.7)},0.85)`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = grad;
+      g.beginPath();
+      g.ellipse(lx, ly, lr, lr * 0.62, ang + 0.4, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+
+  function drawSparkleCell(g, cx, cy, cellSize){
+    const coreR = cellSize * 0.1;
+    const haloR = coreR * 3.2;
+    const halo = g.createRadialGradient(cx, cy, 0, cx, cy, haloR);
+    halo.addColorStop(0, 'rgba(255,196,140,0.45)');
+    halo.addColorStop(0.45, 'rgba(255,196,140,0.22)');
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = halo;
+    g.beginPath();
+    g.arc(cx, cy, haloR, 0, Math.PI * 2);
+    g.fill();
+
+    const core = g.createRadialGradient(cx, cy, 0, cx, cy, coreR * 1.4);
+    core.addColorStop(0, 'rgba(255,244,230,1)');
+    core.addColorStop(0.5, 'rgba(255,196,140,0.95)');
+    core.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = core;
+    g.beginPath();
+    g.arc(cx, cy, coreR * 1.4, 0, Math.PI * 2);
+    g.fill();
+  }
+
+  const palLilac = { stem: '#4E2860', deep: '#7A58CC', mid: '#9C7BE0', light: '#DCC8FF' };
+  const palViolet = { stem: '#4E2860', deep: '#5335A8', mid: '#6E4FC8', light: '#B99EFF' };
+  const leafTints = [
+    [118, 38, 72],
+    [112, 62, 40],
+    [78, 40, 96],
+    [118, 38, 72],
+    [112, 62, 40],
+    [78, 40, 96],
+    [104, 44, 68]
+  ];
+
+  for(let row = 0; row < rows; row++){
+    for(let col = 0; col < cols; col++){
+      const rand = mulberry32(1000 + row * 97 + col * 31);
+      const x0 = col * cw, y0 = row * ch;
+      const cx = x0 + cw * 0.5, cy = y0 + ch * 0.5;
+      const sw = cw * 0.9, sh = ch * 0.9;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y0, cw, ch);
+      ctx.clip();
+
+      if(row === 0){
+        if(col % 2 === 0) drawGrapeBunch(ctx, cx, cy, sw, sh, rand);
+        else drawPinkSpray(ctx, cx, cy, sw, sh, rand);
+      } else if(row === 1){
+        drawPinkSpray(ctx, cx, cy, sw, sh, rand);
+      } else if(row === 2){
+        drawWisteriaRaceme(ctx, cx, cy, sw, sh, palLilac, rand);
+      } else if(row === 3){
+        if(col % 2 === 0) drawWisteriaRaceme(ctx, cx, cy, sw, sh, palViolet, rand);
+        else drawPinkSpray(ctx, cx, cy, sw, sh, rand);
+      } else if(row === 4){
+        drawWisteriaRaceme(ctx, cx - 10, cy, sw * 0.85, sh, col % 2 === 0 ? palLilac : palViolet, rand);
+        if(col % 3 === 0) drawGrapeBunch(ctx, cx + 16, cy + 8, sw * 0.65, sh * 0.72, rand);
+        else drawPinkSpray(ctx, cx + 12, cy, sw * 0.75, sh * 0.85, rand);
+      } else if(row === 5){
+        if(col < 7) drawVineLeaves(ctx, cx, cy, sw, sh, leafTints[col], rand);
+        else drawSparkleCell(ctx, cx, cy, Math.min(cw, ch));
+      } else if(row === 6){
+        if(col % 2 === 0) drawWisteriaRaceme(ctx, cx, cy, sw, sh, palLilac, rand);
+        else drawPinkSpray(ctx, cx, cy, sw, sh, rand);
+      }
+      ctx.restore();
+    }
+  }
+
+  const cB = document.createElement('canvas');
+  cB.width = W; cB.height = H;
+  const ctxB = cB.getContext('2d');
+  ctxB.fillStyle = '#000000';
+  ctxB.fillRect(0, 0, W, H);
+  for(let row = 0; row < rows; row++){
+    for(let col = 0; col < cols; col++){
+      const x0 = col * cw, y0 = row * ch;
+      ctxB.save();
+      ctxB.translate(x0 + cw, y0);
+      ctxB.scale(-1, 1);
+      ctxB.drawImage(cA, x0, y0, cw, ch, 0, 0, cw, ch);
+      ctxB.restore();
+    }
+  }
+
+  return { sheetA: cA, sheetB: cB };
+}
+
+function buildAtmosphereTextures(){
+  const rays = [];
+  for(let i = 0; i < 3; i++){
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 0, 512);
+    grad.addColorStop(0, 'rgba(232,206,255,0.28)');
+    grad.addColorStop(0.45, 'rgba(255,204,176,0.12)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grad;
+    g.beginPath();
+    const topW = 36 + i * 14;
+    const botW = 140 + i * 28;
+    g.moveTo(128 - topW * 0.5, 0);
+    g.lineTo(128 + topW * 0.5, 0);
+    g.lineTo(128 + botW * 0.5, 512);
+    g.lineTo(128 - botW * 0.5, 512);
+    g.closePath();
+    g.filter = 'blur(18px)';
+    g.fill();
+    rays.push(c);
+  }
+
+  const dust = document.createElement('canvas');
+  dust.width = 72; dust.height = 72;
+  const dg = dust.getContext('2d');
+  const dGrad = dg.createRadialGradient(36, 36, 0, 36, 36, 34);
+  dGrad.addColorStop(0, 'rgba(255,232,210,1)');
+  dGrad.addColorStop(0.4, 'rgba(235,205,255,0.45)');
+  dGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  dg.fillStyle = dGrad;
+  dg.beginPath();
+  dg.arc(36, 36, 34, 0, Math.PI * 2);
+  dg.fill();
+
+  return { rays, dust };
+}
+
+function createAmbientAudioController(){
+  let audioEl = null;
+  let audioCtx = null;
+  let filterNode = null;
+  let gainNode = null;
+  let isPlaying = false;
+  let targetMuffle = 0;
+  let curMuffle = 0;
+
+  function generateAmbientWavDataURI(){
+    const sr = 22050;
+    const dur = 8.0;
+    const len = Math.floor(sr * dur);
+    const buf = new ArrayBuffer(44 + len * 2);
+    const view = new DataView(buf);
+    const writeStr = (off, s) => { for(let i=0;i<s.length;i++) view.setUint8(off+i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + len * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sr, true);
+    view.setUint32(28, sr * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, len * 2, true);
+
+    const freqs = [110.0, 164.81, 220.0, 261.63, 329.63, 392.0, 493.88];
+    let rng = 1337;
+    const nextRand = () => { rng = (rng * 1664525 + 1013904223) >>> 0; return rng / 4294967296; };
+    let lpNoise = 0;
+    for(let i = 0; i < len; i++){
+      const t = i / sr;
+      const phase = (t / dur) * Math.PI * 2;
+      let pad = 0;
+      for(let f = 0; f < freqs.length; f++){
+        const cycles = Math.round(freqs[f] * dur);
+        const w = (cycles / dur) * Math.PI * 2;
+        const swell = 0.65 + 0.35 * Math.sin(phase * (1 + (f % 2)) + f * 1.1);
+        pad += Math.sin(w * t + f * 0.7) * swell * (0.09 / (1 + f * 0.25));
+      }
+      const white = nextRand() * 2 - 1;
+      lpNoise = lpNoise * 0.96 + white * 0.04;
+      const breeze = lpNoise * (0.045 + 0.025 * Math.sin(phase));
+      const chimeEnv = Math.pow(Math.max(0, Math.sin(phase * 3 + 0.4)), 16);
+      const chime = Math.sin((Math.round(659.25 * dur) / dur) * Math.PI * 2 * t) * chimeEnv * 0.025;
+      const sample = Math.max(-0.95, Math.min(0.95, pad + breeze + chime));
+      view.setInt16(44 + i * 2, Math.round(sample * 32767), true);
+    }
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    const chunk = 0x8000;
+    for(let i = 0; i < bytes.length; i += chunk){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return 'data:audio/wav;base64,' + btoa(bin);
+  }
+
+  function init(){
+    if(audioEl) return;
+    audioEl = new Audio(generateAmbientWavDataURI());
+    audioEl.loop = true;
+    audioEl.volume = 0.75;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC){
+      audioCtx = new AC();
+      const src = audioCtx.createMediaElementSource(audioEl);
+      filterNode = audioCtx.createBiquadFilter();
+      filterNode.type = 'lowpass';
+      filterNode.frequency.value = 4200;
+      gainNode = audioCtx.createGain();
+      gainNode.gain.value = 0.85;
+      src.connect(filterNode);
+      filterNode.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+    }
+  }
+
+  return {
+    toggleMute(){
+      init();
+      if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if(!isPlaying){
+        audioEl.play().catch(()=>{});
+        isPlaying = true;
+      } else {
+        audioEl.pause();
+        isPlaying = false;
+      }
+      return isPlaying;
+    },
+    setMuffle(v){ targetMuffle = v; },
+    update(dt){
+      curMuffle += (targetMuffle - curMuffle) * Math.min(1, dt * 4);
+      if(filterNode && audioCtx){
+        filterNode.frequency.setTargetAtTime(4200 - curMuffle * 3650, audioCtx.currentTime, 0.06);
+      }
+      if(gainNode && audioCtx){
+        gainNode.gain.setTargetAtTime(0.85 - curMuffle * 0.42, audioCtx.currentTime, 0.06);
+      }
+    }
+  };
+}
+
+/* ==========================================================================
+   3. MATRIX4 & CAMERA SPLINE ENGINE
+   ========================================================================== */
+function mat4Perspective(fovDeg, aspect, near, far){
+  const f = 1.0 / Math.tan((fovDeg * Math.PI / 180) * 0.5);
+  const nf = 1 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, 2 * far * near * nf, 0
+  ]);
+}
+function mat4Multiply(a, b){
+  const out = new Float32Array(16);
+  for(let col = 0; col < 4; col++){
+    for(let row = 0; row < 4; row++){
+      out[col * 4 + row] =
+        a[0 * 4 + row] * b[col * 4 + 0] +
+        a[1 * 4 + row] * b[col * 4 + 1] +
+        a[2 * 4 + row] * b[col * 4 + 2] +
+        a[3 * 4 + row] * b[col * 4 + 3];
+    }
+  }
+  return out;
+}
+function mat4LookAndBreath(pos, target, breathPitch){
+  let zx = pos[0] - target[0], zy = pos[1] - target[1], zz = pos[2] - target[2];
+  let len = Math.hypot(zx, zy, zz) || 1;
+  zx /= len; zy /= len; zz /= len;
+  let xx = zz, xy = 0, xz = -zx;
+  len = Math.hypot(xx, xy, xz) || 1;
+  xx /= len; xy /= len; xz /= len;
+  let yx = zy * xz - zz * xy;
+  let yy = zz * xx - zx * xz;
+  let yz = zx * xy - zy * xx;
+
+  const view = new Float32Array([
+    xx, yx, zx, 0,
+    xy, yy, zy, 0,
+    xz, yz, zz, 0,
+    -(xx * pos[0] + xy * pos[1] + xz * pos[2]),
+    -(yx * pos[0] + yy * pos[1] + yz * pos[2]),
+    -(zx * pos[0] + zy * pos[1] + zz * pos[2]),
+    1
+  ]);
+  const c = Math.cos(breathPitch), s = Math.sin(breathPitch);
+  const rotX = new Float32Array([
+    1, 0, 0, 0,
+    0, c, s, 0,
+    0, -s, c, 0,
+    0, 0, 0, 1
+  ]);
+  return mat4Multiply(rotX, view);
+}
+
+const SPLINE_PTS = [
+  [0.0, 2.55, 42.0],
+  [1.6, 2.75, 25.0],
+  [2.2, 2.95, 8.0],
+  [0.8, 2.70, -10.0],
+  [-1.7, 2.50, -28.0],
+  [-2.3, 2.80, -45.0],
+  [-0.9, 2.65, -62.0],
+  [0.0, 2.55, -78.0]
+];
+function sampleSpline(t){
+  const u = ((t % 1) + 1) % 1;
+  const n = SPLINE_PTS.length - 1;
+  const f = u * n;
+  const i = Math.floor(f);
+  const lt = f - i;
+  const p0 = SPLINE_PTS[Math.max(0, i - 1)];
+  const p1 = SPLINE_PTS[i];
+  const p2 = SPLINE_PTS[Math.min(n, i + 1)];
+  const p3 = SPLINE_PTS[Math.min(n, i + 2)];
+  const tt = lt * lt, ttt = tt * lt;
+  const res = [0, 0, 0];
+  for(let k = 0; k < 3; k++){
+    res[k] = 0.5 * (
+      (2 * p1[k]) +
+      (-p0[k] + p2[k]) * lt +
+      (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * tt +
+      (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * ttt
+    );
+  }
+  return res;
+}
+
+/* ==========================================================================
+   4. WEBGL PARTICLE VALLEY + POST CHAIN
+   ========================================================================== */
+function initCanopyEngine(container, onReady, onIntroShown){
+  const canvas = document.createElement('canvas');
+  container.appendChild(canvas);
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }) ||
+             canvas.getContext('webgl', { antialias: false, alpha: false });
+  if(!gl){
+    onReady(); onIntroShown();
+    return { startHoverTransition(){}, stopHoverTransition(){}, pulseSlideTransition(){}, advanceScroll(){} };
+  }
+
+  const terrain = buildTerrainMap();
+  const atlases = buildSpriteAtlases();
+  const atmo = buildAtmosphereTextures();
+
+  function createTexture(source, linear){
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, linear ? gl.LINEAR : gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, linear ? gl.LINEAR : gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    return tex;
+  }
+
+  const texSheetA = createTexture(atlases.sheetA, true);
+  const texSheetB = createTexture(atlases.sheetB, true);
+  const texRays = atmo.rays.map(r => createTexture(r, true));
+  const texDust = createTexture(atmo.dust, true);
+
+  const rand = mulberry32(202607);
+  const positions = [];
+  const meta1 = [];
+  const disperseAttr = [];
+
+  const spanZ = 120.0;
+  const spanX = 28.0;
+  const stepX = 0.72;
+  const stepZ = 0.74;
+
+  for(let z = 48.0; z >= -72.0; z -= stepZ){
+    const tz = Math.min(0.999, Math.max(0, (48.0 - z) / spanZ));
+    const ty = Math.min(terrain.height - 1, Math.floor(tz * terrain.height));
+    for(let x = -spanX * 0.5; x <= spanX * 0.5; x += stepX){
+      const nx = x / (spanX * 0.5);
+      const absX = Math.abs(nx);
+      const tx = Math.min(terrain.width - 1, Math.max(0, Math.floor((nx * 0.5 + 0.5) * terrain.width)));
+      const tidx = (ty * terrain.width + tx) * 3;
+      const tr = terrain.data[tidx], tg = terrain.data[tidx + 1], tb = terrain.data[tidx + 2];
+
+      let pool = 3;
+      if(tr === 216 && tg === 176 && tb === 88) pool = 0;
+      else if(tr === 210 && tg === 190 && tb === 201) pool = 1;
+      else if(tr === 152 && tg === 190 && tb === 190) pool = 2;
+      else if(absX < 0.22 && rand() > 0.72) pool = 4;
+
+      if(absX < 0.20 && rand() > 0.14) continue;
+
+      const archCurve = Math.pow(Math.min(1, absX / 0.92), 1.65);
+      const baseGroundY = 0.22 + archCurve * 3.45 + (fbm(x * 0.22, z * 0.18) - 0.5) * 0.75;
+
+      const layers = pool < 3 ? 2 : 1;
+      for(let l = 0; l < layers; l++){
+        const pType = l === 0 ? (rand() > 0.32 ? 3 : pool) : pool;
+        const hangDrop = pType < 3 ? (0.35 + rand() * 1.45) : (rand() * 0.65);
+        const px = x + (rand() - 0.5) * 0.65;
+        const py = baseGroundY + hangDrop;
+        const pz = z + (rand() - 0.5) * 0.65;
+
+        positions.push(px, py, pz);
+        meta1.push(pType, rand(), fbm(px * 0.35 + 4.1, pz * 0.35 + 9.7), 0.78 + rand() * 0.52);
+
+        const ang = rand() * Math.PI * 2;
+        const rad = 0.25 + Math.pow(rand(), 0.65) * 0.75;
+        disperseAttr.push(
+          Math.cos(ang) * 100.0 * rad,
+          (rand() * 2 - 1) * 65.0 * rad,
+          (rand() * 2 - 1) * 45.0,
+          0.45 + rand() * 0.55
+        );
+      }
+    }
+  }
+
+  const pointCount = positions.length / 3;
+
+  function compileShader(type, src){
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  function createProgram(vsSrc, fsSrc){
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(p);
+    return p;
+  }
+
+  const canopyVS = `
+    precision highp float;
+    attribute vec3 aPos;
+    attribute vec4 aMeta;
+    attribute vec4 aDisperse;
+
+    uniform mat4 uProj;
+    uniform mat4 uView;
+    uniform vec3 uCamPos;
+    uniform float uTime;
+    uniform float uIntro;
+    uniform float uHoverP;
+    uniform vec2 uMouse;
+    uniform float uPixelRatio;
+    uniform float uViewportH;
+
+    uniform float uFlowerBaseScale;
+    uniform float uLeavesBaseScale;
+    uniform float uFlowerBloomDistance;
+    uniform float uLeafGrowDistance;
+    uniform float uNegativeSpaceDeepness;
+    uniform float uCamNear;
+    uniform float uCamFar;
+    uniform float uRepulsionStrength;
+    uniform float uInteractionPositionOffset;
+    uniform float uDispersalAmountMultiplier;
+    uniform float uRandomnessWeight;
+
+    varying vec4 vMeta;
+    varying float vFog;
+    varying float vHover;
+    varying float vGrow;
+    varying float vWorldY;
+    varying float vDisperse;
+
+    void main(){
+      vMeta = aMeta;
+      float pool = aMeta.x;
+      float seed = aMeta.y;
+      float isLeaf = step(2.5, pool) * step(pool, 3.5);
+
+      vec3 pos = aPos;
+      float loopSpan = 120.0;
+      float relZ = mod(pos.z - uCamPos.z + 72.0, loopSpan) - 72.0;
+      pos.z = uCamPos.z + relZ;
+      vWorldY = pos.y;
+
+      pos.x += sin(uTime * 0.7 + seed * 12.0 + pos.z * 0.15) * 0.08 * (1.0 - isLeaf * 0.4);
+      pos.y += cos(uTime * 0.55 + seed * 9.0) * 0.04;
+
+      vec4 clip0 = uProj * uView * vec4(pos, 1.0);
+      vec2 ndc = clip0.xy / max(0.0001, clip0.w);
+      vec2 screenUV = ndc * 0.5 + 0.5;
+      vec2 mouseUV = uMouse + vec2(0.0, uInteractionPositionOffset * 0.04);
+      float aspect = 1.6;
+      vec2 diff = (screenUV - mouseUV) * vec2(aspect, 1.0);
+      float distCursor = length(diff);
+      float hover = smoothstep(0.24, 0.0, distCursor) * (1.0 - uHoverP);
+      vHover = hover;
+
+      vec2 pushDir = normalize(diff + vec2(0.0001));
+      pos.x += pushDir.x * hover * uRepulsionStrength * 1.45;
+      pos.y -= pushDir.y * hover * uRepulsionStrength * 1.15;
+
+      float sp = uHoverP * uHoverP * (3.0 - 2.0 * uHoverP);
+      vDisperse = sp;
+      vec3 dispOffset = aDisperse.xyz * uDispersalAmountMultiplier * mix(1.0, aDisperse.w * 1.5, uRandomnessWeight);
+      pos += dispOffset * sp;
+
+      vec4 viewPos = uView * vec4(pos, 1.0);
+      float camDist = max(1.0, -viewPos.z);
+
+      float growDist = mix(uFlowerBloomDistance, uLeafGrowDistance, isLeaf);
+      float growAnim = clamp(1.0 - (camDist - uCamNear) / max(1.0, growDist), 0.15, 1.0) * uIntro;
+      vGrow = growAnim;
+
+      float fog = clamp((camDist - uCamNear) / (uCamFar - uCamNear), 0.0, 1.0);
+      vFog = mix(fog, fog * 0.45, sp);
+
+      float baseScale = mix(uFlowerBaseScale, uLeavesBaseScale, isLeaf) * aMeta.w;
+      float size = (baseScale / camDist) * (0.35 + 0.65 * growAnim) * (uViewportH / 900.0) * uPixelRatio;
+      size *= (1.0 - uNegativeSpaceDeepness * 0.35);
+      size = mix(size, (18.0 + seed * 22.0) * uPixelRatio * (uViewportH / 900.0), sp);
+
+      gl_Position = uProj * viewPos;
+      gl_PointSize = clamp(size, 1.5, 240.0);
+    }
+  `;
+
+  const canopyFS = `
+    precision highp float;
+    uniform sampler2D uSheetA;
+    uniform sampler2D uSheetB;
+    uniform float uTime;
+    uniform float uSpriteSheetMix;
+    uniform float uSigmoidSteepness;
+    uniform float uBrightnessOnTouch;
+
+    varying vec4 vMeta;
+    varying float vFog;
+    varying float vHover;
+    varying float vGrow;
+    varying float vWorldY;
+    varying float vDisperse;
+
+    void main(){
+      float pool = vMeta.x;
+      float seed = vMeta.y;
+      float noiseVal = vMeta.z;
+      float isLeaf = step(2.5, pool) * step(pool, 3.5);
+      float isFloor = step(3.5, pool);
+
+      if(vDisperse > 0.02){
+        vec2 c = gl_PointCoord - 0.5;
+        float r = length(c) * 2.0;
+        float orb = exp(-r * r * 3.8) * smoothstep(1.0, 0.25, r);
+        vec3 orbCol = mix(
+          vec3(0.78, 0.56, 0.98),
+          mix(vec3(1.0, 0.56, 0.76), vec3(1.0, 0.78, 0.52), fract(seed * 3.7)),
+          fract(seed * 7.1)
+        );
+        float leafFade = mix(1.0, max(0.0, 1.0 - vDisperse * 1.45), isLeaf);
+        float orbAlpha = orb * leafFade * (0.35 + 0.65 * vDisperse) * (1.0 - vFog * 0.6);
+        if(vDisperse > 0.65){
+          if(orbAlpha < 0.01) discard;
+          gl_FragColor = vec4(orbCol * (1.35 + 0.5 * sin(uTime * 2.0 + seed * 15.0)), orbAlpha);
+          return;
+        }
+      }
+
+      float row = 2.0;
+      if(pool < 0.5) row = floor(seed * 2.0);
+      else if(pool < 1.5) row = 2.0;
+      else if(pool < 2.5) row = 3.0 + floor(seed * 2.0);
+      else if(pool < 3.5) row = 5.0;
+      else row = 6.0;
+
+      float colIndex = mix(ceil(noiseVal * 8.0), ceil(seed * 8.0), isLeaf) - 1.0;
+      colIndex = clamp(colIndex, 0.0, 7.0);
+
+      vec2 uv = gl_PointCoord - 0.5;
+      float spinMask = max(floor(isLeaf + 0.5), isFloor);
+      float baseAngle = (seed * 6.2831853 * 2.0 - 6.2831853) * spinMask;
+      float angle = baseAngle * vGrow + sin(seed * 9.0 + uTime * (0.6 + seed * 0.7)) * 0.3;
+      float ca = cos(angle), sa = sin(angle);
+      uv = mat2(ca, -sa, sa, ca) * uv + 0.5;
+      uv = clamp(uv, 0.004, 0.996);
+
+      vec2 cellSize = vec2(1.0 / 8.0, 1.0 / 7.0);
+      vec2 atlasUV = (vec2(colIndex, row) + uv) * cellSize;
+
+      float sheetSel = 1.0 / (1.0 + exp(-uSigmoidSteepness * (seed - uSpriteSheetMix)));
+      vec4 tex = sheetSel > 0.5 ? texture2D(uSheetB, atlasUV) : texture2D(uSheetA, atlasUV);
+
+      float maxRGB = max(tex.r, max(tex.g, tex.b)) * 255.0;
+      float alpha = clamp((maxRGB - 14.0) / 46.0, 0.0, 1.0);
+      if(alpha < 0.02) discard;
+      vec3 rgb = tex.rgb / max(0.18, alpha);
+
+      vec3 lilacSheen = mix(vec3(1.0), vec3(0.92, 0.78, 0.98) * 1.5, clamp(vWorldY, 0.0, 2.0) * 0.5);
+      rgb = mix(rgb, rgb * lilacSheen, isLeaf);
+
+      rgb *= 1.0 + (1.0 - isLeaf) * uBrightnessOnTouch * vHover * 10.0;
+
+      rgb = mix(rgb, vec3(0.055, 0.055, 0.055), vFog);
+      alpha *= (1.0 - vFog * 0.92);
+
+      if(vDisperse > 0.01){
+        vec2 c = gl_PointCoord - 0.5;
+        float r = length(c) * 2.0;
+        float orb = exp(-r * r * 3.8);
+        vec3 orbCol = mix(vec3(0.82, 0.62, 1.0), vec3(1.0, 0.74, 0.58), seed);
+        rgb = mix(rgb, orbCol * 1.35, vDisperse);
+        alpha = mix(alpha, orb * (1.0 - isLeaf * 0.85), vDisperse);
+      }
+
+      gl_FragColor = vec4(rgb, alpha);
+    }
+  `;
+
+  const canopyProg = createProgram(canopyVS, canopyFS);
+
+  const quadVS = `
+    attribute vec2 aQuad;
+    varying vec2 vUv;
+    void main(){
+      vUv = aQuad * 0.5 + 0.5;
+      gl_Position = vec4(aQuad, 0.0, 1.0);
+    }
+  `;
+
+  const postFS = `
+    precision highp float;
+    uniform sampler2D uScene;
+    uniform sampler2D uRay0;
+    uniform sampler2D uRay1;
+    uniform sampler2D uRay2;
+    uniform sampler2D uDust;
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform float uSplitIntensity;
+    uniform float uVigShrink;
+    uniform float uHoverP;
+    varying vec2 vUv;
+
+    float rand(vec2 co){
+      return fract(sin(dot(co.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    }
+
+    void main(){
+      vec2 uv = vUv;
+      vec2 centered = uv - 0.5;
+      float r2 = dot(centered, centered);
+
+      float split = 0.0024 * uSplitIntensity * (0.4 + r2 * 2.4);
+      vec2 dir = centered * split;
+      float r = texture2D(uScene, uv + dir).r;
+      float g = texture2D(uScene, uv).g;
+      float b = texture2D(uScene, uv - dir).b;
+      vec3 col = vec3(r, g, b);
+
+      vec3 bloom = vec3(0.0);
+      vec2 texel = (1.0 / uRes) * 7.5;
+      for(int x = -1; x <= 1; x++){
+        for(int y = -1; y <= 1; y++){
+          vec3 s = texture2D(uScene, uv + vec2(float(x), float(y)) * texel).rgb;
+          float lum = max(s.r, max(s.g, s.b));
+          bloom += max(vec3(0.0), s - 0.36) * smoothstep(0.32, 0.85, lum);
+        }
+      }
+      bloom /= 9.0;
+      col += bloom * (0.62 + uHoverP * 0.45);
+
+      vec2 rayUv0 = vec2(uv.x * 1.15 + (1.0 - uv.y) * 0.28 - 0.12 + sin(uTime * 0.12) * 0.04, 1.0 - uv.y);
+      vec2 rayUv1 = vec2(uv.x * 1.05 - (1.0 - uv.y) * 0.24 + 0.08 + cos(uTime * 0.1) * 0.04, 1.0 - uv.y);
+      vec2 rayUv2 = vec2(uv.x * 1.25 + (1.0 - uv.y) * 0.14 - 0.04, 1.0 - uv.y);
+      vec4 gr0 = texture2D(uRay0, clamp(rayUv0, 0.0, 1.0));
+      vec4 gr1 = texture2D(uRay1, clamp(rayUv1, 0.0, 1.0));
+      vec4 gr2 = texture2D(uRay2, clamp(rayUv2, 0.0, 1.0));
+      col += (gr0.rgb * gr0.a + gr1.rgb * gr1.a + gr2.rgb * gr2.a) * 0.22 * (1.0 - uHoverP * 0.5);
+
+      for(int i = 0; i < 6; i++){
+        float fi = float(i);
+        vec2 cell = vec2(fract(sin(fi * 41.3) * 91.7), fract(cos(fi * 19.7) * 53.1));
+        cell.x = fract(cell.x + uTime * (0.012 + fi * 0.003));
+        cell.y = fract(cell.y + sin(uTime * 0.25 + fi) * 0.04);
+        vec2 dUv = (uv - cell) * vec2(uRes.x / 72.0, uRes.y / 72.0) + 0.5;
+        if(dUv.x > 0.0 && dUv.x < 1.0 && dUv.y > 0.0 && dUv.y < 1.0){
+          vec4 dSample = texture2D(uDust, dUv);
+          float pulse = 0.5 + 0.5 * sin(uTime * 1.3 + fi * 2.1);
+          col += dSample.rgb * dSample.a * 0.05 * pulse;
+        }
+      }
+
+      float vigDist = length(centered * vec2(1.12, 1.0));
+      float vigOuter = 0.86 - uVigShrink * 0.34;
+      float vigInner = 0.34 - uVigShrink * 0.16;
+      float vig = 1.0 - smoothstep(vigInner, vigOuter, vigDist) * 0.76;
+      col *= vig;
+
+      float grain = (rand(uv * uRes + fract(uTime) * 100.0) - 0.5) * 0.02;
+      col += grain;
+
+      gl_FragColor = vec4(max(vec3(0.0), col), 1.0);
+    }
+  `;
+  const postProg = createProgram(quadVS, postFS);
+
+  const posBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+  const metaBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, metaBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(meta1), gl.STATIC_DRAW);
+
+  const dispBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, dispBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(disperseAttr), gl.STATIC_DRAW);
+
+  const quadBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+  let fbo = gl.createFramebuffer();
+  let fboTex = gl.createTexture();
+  let fboW = 0, fboH = 0;
+
+  function resizeFBO(w, h){
+    if(w === fboW && h === fboH) return;
+    fboW = w; fboH = h;
+    gl.bindTexture(gl.TEXTURE_2D, fboTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, fboTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    canvas.width = w;
+    canvas.height = h;
+    resizeFBO(w, h);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let scrollU = 0;
+  let autoScrollFlag = 1;
+  let autoScrollEase = 1;
+  let cameraProgress = 0;
+  let prevProgress = 0;
+  let scrollVelocity = 0;
+
+  let buttonHover = false;
+  let buttonHoverProgress = 0;
+  let slideBurstTimer = 0;
+
+  const mouse = { x: 0.78, y: 0.22, animX: 0.78, animY: 0.22 };
+  window.addEventListener('pointermove', (e) => {
+    mouse.x = e.pageX / Math.max(1, window.innerWidth);
+    mouse.y = 1.0 - (e.pageY - window.scrollY) / Math.max(1, window.innerHeight);
+  }, { passive: true });
+
+  window.addEventListener('wheel', (e) => {
+    if(e.target && e.target.closest && (e.target.closest('.slide-card') || e.target.closest('.skills-grid') || e.target.closest('.contact-grid'))) return;
+    e.preventDefault();
+    scrollU += e.deltaY * 1.0;
+  }, { passive: false });
+
+  let touchY = null;
+  window.addEventListener('touchstart', (e) => {
+    if(e.touches.length) touchY = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if(touchY !== null && e.touches.length){
+      const dy = touchY - e.touches[0].clientY;
+      touchY = e.touches[0].clientY;
+      scrollU += dy * 20.0;
+    }
+  }, { passive: true });
+  window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+
+  const uLoc = {};
+  [
+    'uProj','uView','uCamPos','uTime','uIntro','uHoverP','uMouse','uPixelRatio','uViewportH',
+    'uFlowerBaseScale','uLeavesBaseScale','uFlowerBloomDistance','uLeafGrowDistance',
+    'uNegativeSpaceDeepness','uCamNear','uCamFar','uRepulsionStrength','uInteractionPositionOffset',
+    'uDispersalAmountMultiplier','uRandomnessWeight','uSheetA','uSheetB','uSpriteSheetMix',
+    'uSigmoidSteepness','uBrightnessOnTouch'
+  ].forEach(n => uLoc[n] = gl.getUniformLocation(canopyProg, n));
+
+  const pLoc = {};
+  ['uScene','uRay0','uRay1','uRay2','uDust','uRes','uTime','uSplitIntensity','uVigShrink','uHoverP']
+    .forEach(n => pLoc[n] = gl.getUniformLocation(postProg, n));
+
+  let startTime = performance.now();
+  let lastTime = startTime;
+  let introTriggered = false;
+  let readyFired = false;
+
+  requestAnimationFrame(() => {
+    if(!readyFired){
+      readyFired = true;
+      onReady();
+    }
+  });
+
+  function render(now){
+    const dt = Math.min(0.1, (now - lastTime) / 1000);
+    lastTime = now;
+    const elapsed = (now - startTime) / 1000;
+
+    const introEase = Math.min(1, elapsed / 1.15);
+    const introSmooth = introEase * introEase * (3 - 2 * introEase);
+    if(!introTriggered && elapsed > 0.32){
+      introTriggered = true;
+      onIntroShown();
+    }
+
+    if(slideBurstTimer > 0){
+      slideBurstTimer = Math.max(0, slideBurstTimer - dt);
+    }
+    const activeDisperse = buttonHover || slideBurstTimer > 0;
+
+    if(activeDisperse){
+      buttonHoverProgress += (1 - buttonHoverProgress) * Math.min(1, dt * 2.6);
+    } else {
+      buttonHoverProgress += (0 - buttonHoverProgress) * Math.min(1, dt * 2.8);
+    }
+
+    autoScrollFlag = activeDisperse ? 0 : 1;
+    autoScrollEase += (autoScrollFlag - autoScrollEase) * 0.25;
+    const rangeA = Math.min(15 * Math.max(window.innerWidth, window.innerHeight), 20000);
+    scrollU += 5.0 * autoScrollEase * Math.min((dt * 1000) / 16.67, 10);
+
+    const targetProgress = scrollU / Math.max(1, rangeA);
+    cameraProgress += (targetProgress - cameraProgress) * 0.15;
+
+    const instantVel = Math.abs(cameraProgress - prevProgress) * 600.0;
+    prevProgress = cameraProgress;
+    scrollVelocity += (instantVel - scrollVelocity) * Math.min(1, dt * 6.0);
+
+    mouse.animX += (mouse.x - mouse.animX) * Math.min(1, dt * 10.0);
+    mouse.animY += (mouse.y - mouse.animY) * Math.min(1, dt * 10.0);
+
+    const camPos = sampleSpline(cameraProgress);
+    const lookAhead = sampleSpline(cameraProgress + 0.035);
+    const introAngle = (1.0 - introSmooth) * -0.18;
+    const breathPitch = introAngle + Math.sin(elapsed * 0.42) * 0.018;
+
+    const fov = 27.0 * (1.0 + buttonHoverProgress * 1.2);
+    const aspect = canvas.width / Math.max(1, canvas.height);
+    const proj = mat4Perspective(fov, aspect, 1.0, 77.0);
+    const view = mat4LookAndBreath(camPos, lookAhead, breathPitch);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0.055, 0.055, 0.055, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    gl.useProgram(canopyProg);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    const aPosLoc = gl.getAttribLocation(canopyProg, 'aPos');
+    gl.enableVertexAttribArray(aPosLoc);
+    gl.vertexAttribPointer(aPosLoc, 3, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, metaBuf);
+    const aMetaLoc = gl.getAttribLocation(canopyProg, 'aMeta');
+    gl.enableVertexAttribArray(aMetaLoc);
+    gl.vertexAttribPointer(aMetaLoc, 4, gl.FLOAT, false, 0, 0);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, dispBuf);
+    const aDispLoc = gl.getAttribLocation(canopyProg, 'aDisperse');
+    gl.enableVertexAttribArray(aDispLoc);
+    gl.vertexAttribPointer(aDispLoc, 4, gl.FLOAT, false, 0, 0);
+
+    gl.uniformMatrix4fv(uLoc.uProj, false, proj);
+    gl.uniformMatrix4fv(uLoc.uView, false, view);
+    gl.uniform3f(uLoc.uCamPos, camPos[0], camPos[1], camPos[2]);
+    gl.uniform1f(uLoc.uTime, elapsed);
+    gl.uniform1f(uLoc.uIntro, introSmooth);
+    gl.uniform1f(uLoc.uHoverP, buttonHoverProgress);
+    gl.uniform2f(uLoc.uMouse, mouse.animX, mouse.animY);
+    gl.uniform1f(uLoc.uPixelRatio, Math.min(window.devicePixelRatio || 1, 1.35));
+    gl.uniform1f(uLoc.uViewportH, window.innerHeight);
+
+    gl.uniform1f(uLoc.uFlowerBaseScale, 3853.0);
+    gl.uniform1f(uLoc.uLeavesBaseScale, 2500.0);
+    gl.uniform1f(uLoc.uFlowerBloomDistance, 24.0);
+    gl.uniform1f(uLoc.uLeafGrowDistance, 55.0);
+    gl.uniform1f(uLoc.uNegativeSpaceDeepness, 0.184);
+    gl.uniform1f(uLoc.uCamNear, 10.0);
+    gl.uniform1f(uLoc.uCamFar, 77.0);
+    gl.uniform1f(uLoc.uRepulsionStrength, 0.5);
+    gl.uniform1f(uLoc.uInteractionPositionOffset, 0.32);
+    gl.uniform1f(uLoc.uDispersalAmountMultiplier, 1.334);
+    gl.uniform1f(uLoc.uRandomnessWeight, 0.53);
+    gl.uniform1f(uLoc.uSpriteSheetMix, 0.5);
+    gl.uniform1f(uLoc.uSigmoidSteepness, 15.0);
+    gl.uniform1f(uLoc.uBrightnessOnTouch, 0.5);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texSheetA);
+    gl.uniform1i(uLoc.uSheetA, 0);
+
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, texSheetB);
+    gl.uniform1i(uLoc.uSheetB, 1);
+
+    gl.drawArrays(gl.POINTS, 0, pointCount);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.disable(gl.BLEND);
+    gl.useProgram(postProg);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    const aQuadLoc = gl.getAttribLocation(postProg, 'aQuad');
+    gl.enableVertexAttribArray(aQuadLoc);
+    gl.vertexAttribPointer(aQuadLoc, 2, gl.FLOAT, false, 0, 0);
+
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fboTex); gl.uniform1i(pLoc.uScene, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texRays[0]); gl.uniform1i(pLoc.uRay0, 1);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texRays[1]); gl.uniform1i(pLoc.uRay1, 2);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, texRays[2]); gl.uniform1i(pLoc.uRay2, 3);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, texDust); gl.uniform1i(pLoc.uDust, 4);
+
+    const splitInt = Math.min(1.0, Math.max(0.4, 1.0 - (1.0 - (window.innerWidth - 768) / 672) * 0.6));
+    const vigShrink = Math.min(0.5, Math.max(0.0, (scrollVelocity / 10.0) * 0.5));
+
+    gl.uniform2f(pLoc.uRes, canvas.width, canvas.height);
+    gl.uniform1f(pLoc.uTime, elapsed);
+    gl.uniform1f(pLoc.uSplitIntensity, splitInt);
+    gl.uniform1f(pLoc.uVigShrink, vigShrink);
+    gl.uniform1f(pLoc.uHoverP, buttonHoverProgress);
+
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+
+  return {
+    startHoverTransition(){ buttonHover = true; },
+    stopHoverTransition(){ buttonHover = false; },
+    pulseSlideTransition(){ slideBurstTimer = 0.55; scrollU += 1800; },
+    advanceScroll(delta){ scrollU += delta; }
+  };
+}
+
+/* ==========================================================================
+   5. 2D FALLING PETALS LAYER
+   ========================================================================== */
+function initPetalsCanvas(uiEl, isGustActive){
+  const canvas = document.getElementById('petals');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+
+  const PALETTES = [
+    ['#c93a7c', '#ffc2de'],
+    ['#d8466e', '#ffd0d9'],
+    ['#7c4ad0', '#e0cbff'],
+    ['#e2804a', '#ffdcb4'],
+    ['#b0378f', '#ffb3e0']
+  ];
+  const BLURS = [0, 1.5, 4, 8];
+
+  const sprites = PALETTES.map(([deep, light]) => {
+    return BLURS.map((blurPx) => {
+      const size = 104;
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const g = c.getContext('2d');
+      g.save();
+      g.translate(size * 0.5, size * 0.5);
+      if(blurPx > 0) g.filter = `blur(${blurPx}px)`;
+      const s = 30;
+      const grad = g.createLinearGradient(0, -s * 0.5, 0, s * 0.5);
+      grad.addColorStop(0, light);
+      grad.addColorStop(1, deep);
+      g.fillStyle = grad;
+      g.beginPath();
+      g.moveTo(0, s * 0.48);
+      g.bezierCurveTo(s * 0.46, s * 0.25, s * 0.42, -s * 0.28, s * 0.04, -s * 0.44);
+      g.lineTo(0, -s * 0.38);
+      g.lineTo(-s * 0.04, -s * 0.44);
+      g.bezierCurveTo(-s * 0.42, -s * 0.28, -s * 0.46, s * 0.25, 0, s * 0.48);
+      g.closePath();
+      g.fill();
+      g.restore();
+      return c;
+    });
+  });
+
+  let petals = [];
+  let pointer = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5 };
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX / Math.max(1, W);
+    pointer.y = e.clientY / Math.max(1, H);
+  }, { passive: true });
+
+  function makePetal(initial){
+    const z = Math.random();
+    const blurIdx = z > 0.88 ? 3 : z > 0.72 ? 2 : z < 0.12 ? 1 : 0;
+    return {
+      x: Math.random() * W,
+      y: initial ? (Math.random() * (H + 330) - 330) : (-60 - Math.random() * 270),
+      vx: 0,
+      vy: 0,
+      z,
+      size: 9 + z * z * 44,
+      fallSpeed: 18 + z * 46 + Math.random() * 10,
+      swayAmp: 14 + Math.random() * 30,
+      swayFreq: 0.5 + Math.random() * 0.9,
+      swayPhase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      spin: (Math.random() * 2 - 1) * 0.8,
+      flip: Math.random() * Math.PI * 2,
+      flipSpeed: 1.2 + Math.random() * 2.2,
+      palIdx: Math.floor(Math.random() * PALETTES.length),
+      blurIdx
+    };
+  }
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    const targetCount = Math.round(Math.min(80, Math.max(30, (W * H) / 18000)));
+    while(petals.length < targetCount) petals.push(makePetal(true));
+    if(petals.length > targetCount) petals.length = targetCount;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let layerAlpha = 0;
+  let gust = 0;
+  let last = performance.now();
+
+  function tick(now){
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const t = now / 1000;
+
+    if(uiEl.classList.contains('on')){
+      layerAlpha = Math.min(1, layerAlpha + dt * 1.2);
+    }
+    const targetGust = isGustActive() ? 1 : 0;
+    gust += (targetGust - gust) * Math.min(1, dt * 2.5);
+
+    pointer.sx += (pointer.x - pointer.sx) * Math.min(1, dt * 3);
+    pointer.sy += (pointer.y - pointer.sy) * Math.min(1, dt * 3);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    if(layerAlpha > 0.005){
+      const cx = W * 0.5, cy = H * 0.5;
+      for(let i = 0; i < petals.length; i++){
+        const p = petals[i];
+        if(gust > 0.01){
+          const dx = p.x - cx;
+          const dy = p.y - cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          p.vx += (dx / dist) * 260 * (0.35 + p.z) * gust * dt;
+          p.vy += (dy / dist) * 160 * (0.35 + p.z) * gust * dt;
+        }
+        p.vx *= Math.pow(0.25, dt);
+        p.vy *= Math.pow(0.25, dt);
+
+        p.x += p.vx * dt;
+        p.y += (p.fallSpeed * (1 + gust * 0.6) + p.vy) * dt;
+        p.rot += p.spin * dt;
+        p.flip += p.flipSpeed * dt;
+
+        const swayX = Math.sin(t * p.swayFreq + p.swayPhase) * p.swayAmp;
+        const repelX = -(pointer.sx - 0.5) * 60 * (0.2 + p.z);
+        const repelY = -(pointer.sy - 0.5) * 34 * (0.2 + p.z);
+        const drawX = p.x + swayX + repelX;
+        const drawY = p.y + repelY;
+
+        if(drawY > H + 70 || drawX < -90 || drawX > W + 90){
+          Object.assign(p, makePetal(false));
+          continue;
+        }
+
+        const absCos = Math.abs(Math.cos(p.flip));
+        const scaleX = 0.25 + 0.75 * absCos;
+        const alpha = layerAlpha * (0.6 + p.z * 0.4) * (0.55 + 0.45 * absCos);
+        const sprite = sprites[p.palIdx][p.blurIdx];
+        const drawScale = p.size / 64;
+
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, Math.max(0, alpha));
+        ctx.translate(drawX, drawY);
+        ctx.rotate(p.rot);
+        ctx.scale(scaleX * drawScale, drawScale);
+        ctx.drawImage(sprite, -sprite.width * 0.5, -sprite.height * 0.5);
+        ctx.restore();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ==========================================================================
+   6. DIAPORAMA NAVIGATION, COPIE PRESSE-PAPIER & UI WIRING
+   ========================================================================== */
+const loader = document.getElementById('loader');
+const ui = document.getElementById('ui');
+const goBtn = document.getElementById('go');
+const logoHome = document.getElementById('logo-home');
+const soundBtn = document.getElementById('sound');
+const slideIndicator = document.getElementById('slide-indicator');
+const cornerHint = document.getElementById('corner-hint');
+const slides = Array.from(document.querySelectorAll('.slide'));
+const container = document.querySelector('#valley .js-canvas-container');
+
+const audioCtrl = createAmbientAudioController();
+let goHovered = false;
+let transitionGustTimer = 0;
+let currentSlide = 0;
+
+const engine = initCanopyEngine(
+  container,
+  () => loader.classList.add('gone'),
+  () => ui.classList.add('on')
+);
+
+initPetalsCanvas(ui, () => goHovered || transitionGustTimer > 0);
+
+function goToSlide(index){
+  const totalContentSlides = slides.length - 1;
+  const next = Math.max(0, Math.min(slides.length - 1, index));
+  if(next === currentSlide) return;
+
+  currentSlide = next;
+  slides.forEach((s, idx) => {
+    s.classList.toggle('active', idx === currentSlide);
+  });
+
+  engine.stopHoverTransition();
+  goHovered = false;
+  engine.pulseSlideTransition();
+  transitionGustTimer = 0.55;
+
+  if(currentSlide === 0){
+    ui.classList.remove('in-slides');
+    cornerHint.textContent = 'Défiler pour explorer';
+  } else {
+    ui.classList.add('in-slides');
+    const label = slides[currentSlide].dataset.label || '';
+    const curStr = String(currentSlide).padStart(2, '0');
+    const totStr = String(totalContentSlides).padStart(2, '0');
+    slideIndicator.textContent = `${curStr} / ${totStr} — ${label}`;
+    cornerHint.textContent = 'Flèches ← → pour naviguer';
+  }
+}
+
+goBtn.addEventListener('pointerenter', () => {
+  goHovered = true;
+  engine.startHoverTransition();
+  audioCtrl.setMuffle(1);
+});
+goBtn.addEventListener('pointerleave', () => {
+  goHovered = false;
+  engine.stopHoverTransition();
+  audioCtrl.setMuffle(0);
+});
+goBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  audioCtrl.setMuffle(0);
+  goToSlide(1);
+});
+
+document.querySelectorAll('[data-goto]').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = parseInt(btn.getAttribute('data-goto'), 10);
+    if(!Number.isNaN(target)) goToSlide(target);
+  });
+});
+
+logoHome.addEventListener('click', (e) => {
+  e.preventDefault();
+  goToSlide(0);
+});
+
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  const labelEl = btn.querySelector('span');
+  const defaultText = labelEl ? labelEl.textContent : 'Copier';
+  btn.addEventListener('click', () => {
+    const text = btn.getAttribute('data-copy') || '';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(()=>{});
+    }
+    btn.classList.add('copied');
+    if(labelEl) labelEl.textContent = 'Copié !';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      if(labelEl) labelEl.textContent = defaultText;
+    }, 1800);
+  });
+});
+
+window.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight'){
+    if(currentSlide < slides.length - 1) goToSlide(currentSlide + 1);
+  } else if(e.key === 'ArrowLeft' || e.key === 'Escape'){
+    if(currentSlide > 0) goToSlide(currentSlide - 1);
+  } else if(e.key === 'ArrowDown' || e.key === 'PageDown'){
+    engine.advanceScroll(120);
+  } else if(e.key === 'ArrowUp' || e.key === 'PageUp'){
+    engine.advanceScroll(-120);
+  }
+});
+
+soundBtn.addEventListener('click', () => {
+  const active = audioCtrl.toggleMute();
+  soundBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+});
+
+let lastTick = performance.now();
+(function loop(now){
+  const dt = Math.min(0.1, (now - lastTick) / 1000);
+  lastTick = now;
+  if(transitionGustTimer > 0){
+    transitionGustTimer = Math.max(0, transitionGustTimer - dt);
+  }
+  audioCtrl.update(dt);
+  requestAnimationFrame(loop);
+})(lastTick);
+})();
+</script>
+</body>
+</html>

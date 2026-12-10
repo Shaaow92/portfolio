@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": "2026-12-10T13:57:54.116042+01:00",
+    "rel_path": "hero-standalone.html",
+    "op": "write",
+    "is_new": true
+  },
+  {
+    "timestamp": "2026-12-10T14:11:56.376422+01:00",
+    "rel_path": "hero-standalone.html",
+    "snapshot_path": "1796908316376422000_hero-standalone.html.bak",
+    "op": "write"
+  },
+  {
+    "timestamp": "2026-12-10T15:40:58.7188499+01:00",
+    "rel_path": "hero-standalone.html",
+    "snapshot_path": "1796913658718849900_hero-standalone.html.bak",
+    "op": "write"
+  },
+  {
+    "timestamp": "2026-12-10T15:46:09.577073+01:00",
+    "rel_path": "hero-standalone.html",
+    "snapshot_path": "1796913969577073000_hero-standalone.html.bak",
+    "op": "write"
+  },
+  {
+    "timestamp": "2026-12-10T15:50:28.3991488+01:00",
+    "rel_path": "hero-standalone.html",
+    "snapshot_path": "1796914228399148800_hero-standalone.html.bak",
+    "op": "replace"
+  }
+]
